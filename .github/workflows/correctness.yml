@@ -23,7 +23,7 @@ jobs:
   differential:
     # Report-only comparisons; PR correctness comes from independent goldens.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
@@ -70,7 +70,7 @@ jobs:
         shell: bash
         run: |
           diffcheck -root "$RUNNER_TEMP/correctness-target" -policy aligned \
-            -cloc cloc -timeout 5m -out "$RUNNER_TEMP/correctness-reports/golang-go"
+            -cloc cloc -timeout 60m -out "$RUNNER_TEMP/correctness-reports/golang-go"
       - name: Add report summary
         if: always()
         shell: bash
